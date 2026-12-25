@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Bookings — L.K. Motors</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+    .filters a { color: var(--muted); text-decoration: none; font-size: 0.85rem; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; margin-right: 6px; }
+    .filters a.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    select, button { background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; font-size: 0.82rem; }
+    button { background: #22c55e; color: #052e16; border: none; font-weight: 700; cursor: pointer; margin-left: 4px; }
+    .back { color: #60a5fa; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2>L.K. Motors — Bookings</h2>
+      <a class="back" href="/">← Back to Booking Form</a>
+    </div>
+    <div class="filters">
+      {% for st in ["All", "Pending", "Confirmed", "In Progress", "Completed", "Cancelled"] %}
+        <a href="/admin?status={{ st }}" class="{% if status_filter == st %}active{% endif %}">{{ st }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>Customer</th><th>Vehicle</th><th>Service</th><th>Date & Slot</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td><strong>{{ b.booking_ref }}</strong></td>
+          <td>{{ b.customer_name }}<br><span style="color:#94a3b8">{{ b.phone }}</span></td>
+          <td>{{ b.vehicle_model }} ({{ b.vehicle_category }})<br><span style="color:#94a3b8">{{ b.reg_number or '' }}</span></td>
+          <td>{{ b.service_type }}<br><span style="color:#94a3b8">{{ b.oil_preference or '' }}</span></td>
+          <td>{{ b.preferred_date }}<br><span style="color:#94a3b8">{{ b.time_slot }}</span></td>
+          <td>
+            <form method="POST" action="/admin/update/{{ b.id }}">
+              <select name="status">
+                {% for st in ["Pending", "Confirmed", "In Progress", "Completed", "Cancelled"] %}
+                  <option value="{{ st }}" {% if b.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;color:#94a3b8;">No bookings found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

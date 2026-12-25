@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Service — L.K. Motors</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #22c55e; --accent-hover: #16a34a; --blue: #3b82f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 14px; display: flex; justify-content: center; min-height: 100vh; }
+    .card { background: var(--card); width: 100%; max-width: 500px; padding: 26px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); height: fit-content; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .badge { font-size: 0.72rem; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; margin-top: 14px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.03em; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; background: #0f172a; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    textarea { resize: vertical; min-height: 75px; }
+    button { width: 100%; margin-top: 22px; padding: 14px; background: var(--accent); color: #052e16; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.15s ease; }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    .note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
+    .admin-link { display: block; text-align: center; margin-top: 14px; font-size: 0.78rem; color: var(--muted); text-decoration: none; }
+    .admin-link:hover { color: var(--text); }
+    @media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>L.K. Motors</h1>
+      <span class="badge">Gomtipur, Ahmedabad</span>
+    </div>
+    <p class="subtitle">Scooter, Bike & Superbike Service • OBD-II Diagnostics</p>
+    <form method="POST">
+      <div class="row">
+        <div>
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Rahul Patel" required>
+        </div>
+        <div>
+          <label for="phone">Mobile Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="category">Vehicle Type</label>
+          <select id="category" name="category" required>
+            <option value="Scooter">Scooter</option>
+            <option value="Commuter Bike">Commuter Bike</option>
+            <option value="Superbike / Premium">Superbike / Premium</option>
+          </select>
+        </div>
+        <div>
+          <label for="reg_number">Reg. No (Optional)</label>
+          <input type="text" id="reg_number" name="reg_number" placeholder="GJ 01 XX 1234">
+        </div>
+      </div>
+      <label for="vehicle">Bike / Scooter Model</label>
+      <input type="text" id="vehicle" name="vehicle" placeholder="e.g., TVS Jupiter 125, Activa 6G, ZX-6R" required>
+      <div class="row">
+        <div>
+          <label for="service">Service Type</label>
+          <select id="service" name="service" required>
+            <option value="General Service">General Service</option>
+            <option value="Engine & Gear Oil Change">Engine & Gear Oil Change</option>
+            <option value="OBD-II Fault Diagnostic">OBD-II Fault Diagnostic</option>
+            <option value="Brake / Clutch Work">Brake / Clutch Work</option>
+            <option value="Battery / Electrical">Battery / Electrical</option>
+            <option value="Repair / Fault Check">Repair / Fault Check</option>
+          </select>
+        </div>
+        <div>
+          <label for="oil_preference">Oil Preference</label>
+          <select id="oil_preference" name="oil_preference">
+            <option value="Motul Engine/Gear Oil">Motul (Recommended)</option>
+            <option value="Standard / OEM Oil">Standard / OEM Oil</option>
+            <option value="Not Required">Not Required</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" name="date" min="{{ today }}" required>
+        </div>
+        <div>
+          <label for="slot">Drop-off Slot</label>
+          <select id="slot" name="slot" required>
+            <option value="10:00 AM - 12:00 PM">10:00 AM – 12:00 PM</option>
+            <option value="12:00 PM - 2:00 PM">12:00 PM – 2:00 PM</option>
+            <option value="2:00 PM - 5:00 PM">2:00 PM – 5:00 PM</option>
+            <option value="5:00 PM - 8:00 PM">5:00 PM – 8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <label for="notes">Issue / Extra Notes (Optional)</label>
+      <textarea id="notes" name="notes" placeholder="Any warning light, noise, or specific complaint?"></textarea>
+      <button type="submit">Confirm & Send on WhatsApp</button>
+    </form>
+    <p class="note">Saves your booking ID and opens WhatsApp to confirm immediately.</p>
+    <a class="admin-link" href="/admin">Workshop Manager Dashboard →</a>
+  </div>
+</body>
+</html>
